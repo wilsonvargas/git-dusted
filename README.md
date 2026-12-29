@@ -31,4 +31,3 @@ The interface is in English, or in Spanish when VS Code is in Spanish.
 3. In the new window, open a project with git history.
 
 `npm test` runs the tests and `npm run package` builds the `.vsix`.
-Before publishing, change `publisher` in `package.json` to your own.

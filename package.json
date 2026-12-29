@@ -4,7 +4,7 @@
   "description": "%description%",
   "version": "0.1.0",
   "icon": "media/icon.png",
-  "publisher": "local-dev",
+  "publisher": "wilsonvargas",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -14,7 +14,6 @@
   "bugs": {
     "url": "https://github.com/wilsonvargas/git-dusted/issues"
   },
-  "private": true,
   "engines": {
     "vscode": "^1.90.0"
   },

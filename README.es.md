@@ -29,4 +29,3 @@ Se cambian con `gitDusted.thresholdDays`. En un proyecto joven prueba `[1, 7, 30
 3. En la ventana nueva, abre un proyecto con historia en git.
 
 `npm test` ejecuta las pruebas y `npm run package` genera el `.vsix`.
-Antes de publicar, cambia `publisher` en `package.json` por el tuyo.
