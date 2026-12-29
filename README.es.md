@@ -4,6 +4,8 @@
 
 Las líneas que nadie toca hace tiempo se ven descoloridas. Las más antiguas tienen telarañas.
 
+![Archivo de C# con las líneas antiguas descoloridas y con telarañas, y las recientes a todo color](media/screenshot.png)
+
 - Al editar una línea, se limpia.
 - La línea del cursor se ve sin polvo, como con una linterna.
 - Al pasar el cursor del ratón se ve la antigüedad, el autor y el commit.

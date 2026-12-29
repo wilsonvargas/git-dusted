@@ -4,6 +4,8 @@
 
 Lines nobody has touched in a while look faded. The oldest ones grow cobwebs.
 
+![C# file with old lines faded and covered in cobwebs, and recent lines in full color](media/screenshot.png)
+
 - Editing a line cleans it.
 - The line under the cursor is shown without dust, as if lit by a flashlight.
 - Hover over a dusty line to see its age, author and commit.

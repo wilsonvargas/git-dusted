@@ -6,3 +6,4 @@ out/test/**
 tsconfig.json
 .gitignore
 media/icon.svg
+media/screenshot.png
