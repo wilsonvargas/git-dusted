@@ -1,0 +1,9 @@
+{
+  "🕸️ {0}% dust": "🕸️ {0}% polvo",
+  "{0} of {1} lines are dusty. Click to go to the oldest.": "{0} de {1} líneas con polvo. Clic para ir a la más antigua.",
+  "Git Dusted could not run git. Check that it is in your PATH.": "Git Dusted no pudo ejecutar git. Comprueba que esté en el PATH.",
+  "There is no dust to measure in this file.": "No hay polvo que medir en este archivo.",
+  "{0} years": "{0} años",
+  "{0} days": "{0} días",
+  "🕸️ Nobody has touched this line in {0}": "🕸️ Nadie ha tocado esta línea en {0}"
+}

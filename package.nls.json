@@ -1,0 +1,11 @@
+{
+  "description": "Lines nobody has touched in years gather dust and cobwebs.",
+  "untrusted": "Runs git on the files in your project.",
+  "command.toggle": "Show or Hide Dust",
+  "command.refresh": "Measure Dust Again",
+  "command.goToOldest": "Go to Oldest Line",
+  "config.enabled": "Show dust in the editor.",
+  "config.thresholdDays": "Days without changes needed to reach each dust level. The fourth level gets cobwebs. For a young project, try `[1, 7, 30, 60]`.",
+  "config.cobwebs": "Draw cobwebs on the oldest code.",
+  "config.flashlight": "Clear the dust from the line under the cursor so you can read it."
+}

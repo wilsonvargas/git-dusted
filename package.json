@@ -1,0 +1,111 @@
+{
+  "name": "git-dusted",
+  "displayName": "Git Dusted",
+  "description": "%description%",
+  "version": "0.1.0",
+  "icon": "media/icon.png",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wilsonvargas/git-dusted.git"
+  },
+  "homepage": "https://github.com/wilsonvargas/git-dusted#readme",
+  "bugs": {
+    "url": "https://github.com/wilsonvargas/git-dusted/issues"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "blame",
+    "technical debt",
+    "legacy",
+    "deuda técnica"
+  ],
+  "main": "./out/src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "%untrusted%"
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "gitDusted.toggle",
+        "title": "%command.toggle%",
+        "category": "Git Dusted"
+      },
+      {
+        "command": "gitDusted.refresh",
+        "title": "%command.refresh%",
+        "category": "Git Dusted"
+      },
+      {
+        "command": "gitDusted.goToOldest",
+        "title": "%command.goToOldest%",
+        "category": "Git Dusted"
+      }
+    ],
+    "configuration": {
+      "title": "Git Dusted",
+      "properties": {
+        "gitDusted.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.enabled%"
+        },
+        "gitDusted.thresholdDays": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "default": [
+            180,
+            365,
+            730,
+            1095
+          ],
+          "markdownDescription": "%config.thresholdDays%"
+        },
+        "gitDusted.cobwebs": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.cobwebs%"
+        },
+        "gitDusted.flashlight": {
+          "type": "boolean",
+          "default": true,
+          "description": "%config.flashlight%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "npm run compile && node --test \"out/test/*.test.js\"",
+    "vscode:prepublish": "npm run compile",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^7.1.2"
+  },
+  "l10n": "./l10n"
+}

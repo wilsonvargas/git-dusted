@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+<defs><clipPath id="c"><rect width="256" height="256" rx="52"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="256" height="256" fill="#22252e"/>
+<path d="M0 0L150.0 0.0M0 0L138.6 57.4M0 0L106.1 106.1M0 0L57.4 138.6M0 0L0.0 150.0M40.0 0.0Q33.0 6.6 37.0 15.3Q27.9 18.7 28.3 28.3Q18.7 27.9 15.3 37.0Q6.6 33.0 0.0 40.0M72.0 0.0Q59.3 11.8 66.5 27.6Q50.3 33.6 50.9 50.9Q33.6 50.3 27.6 66.5Q11.8 59.3 0.0 72.0M104.0 0.0Q85.7 17.0 96.1 39.8Q72.6 48.5 73.5 73.5Q48.5 72.6 39.8 96.1Q17.0 85.7 0.0 104.0M136.0 0.0Q112.0 22.3 125.6 52.0Q95.0 63.5 96.2 96.2Q63.5 95.0 52.0 125.6Q22.3 112.0 0.0 136.0" fill="none" stroke="#aeb6c6" stroke-width="3.5" stroke-linecap="round"/>
+<g fill="none" stroke="#f26b3a" stroke-width="15" stroke-linecap="round"><path d="M100 118V206"/><path d="M100 182C100 156 186 172 186 128"/></g>
+<g fill="#22252e" stroke="#f26b3a" stroke-width="13"><circle cx="100" cy="102" r="17"/><circle cx="100" cy="212" r="17"/></g>
+<path d="M186 0V80" stroke="#aeb6c6" stroke-width="3.5"/>
+<g transform="translate(186 104)"><path d="M0 -14L-24 -34L-21 -46M0 -5L-32 -14L-44.1 -20M0 5L-32 14L-44.1 22M0 14L-24 34L-21 46M0 -14L24 -34L21 -46M0 -5L32 -14L44.1 -20M0 5L32 14L44.1 22M0 14L24 34L21 46" fill="none" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle r="25" fill="#f4f1ea"/><circle cx="-9" cy="3" r="5.500" fill="#22252e"/><circle cx="9" cy="3" r="5.500" fill="#22252e"/></g>
+</g></svg>
