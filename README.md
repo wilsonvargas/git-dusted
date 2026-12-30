@@ -2,6 +2,8 @@
 
 [Español](README.es.md)
 
+[![CI](https://github.com/wilsonvargas/git-dusted/actions/workflows/ci.yml/badge.svg)](https://github.com/wilsonvargas/git-dusted/actions/workflows/ci.yml)
+
 Code nobody has changed in a while gets an icon in the margin: first dust, then cobwebs. The code itself stays in full color.
 
 ![C# file with dust and cobweb icons in the margin next to old code](media/screenshot.png)
@@ -39,5 +41,7 @@ The interface is in English, or in Spanish when VS Code is in Spanish.
 1. `npm install`
 2. Open this folder in VS Code and press F5.
 3. In the new window, open a project with git history.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to take part.
 
 `npm test` runs the tests and `npm run package` builds the `.vsix`.
