@@ -5,7 +5,8 @@
   "command.refresh": "Volver a medir el polvo",
   "command.goToOldest": "Ir a la línea más antigua",
   "config.enabled": "Muestra el polvo en el editor.",
-  "config.thresholdDays": "Días sin cambios para alcanzar cada nivel de polvo. El cuarto nivel tiene telarañas. En un proyecto joven prueba `[1, 7, 30, 60]`.",
-  "config.cobwebs": "Dibuja telarañas en el código más antiguo.",
-  "config.flashlight": "Quita el polvo de la línea donde está el cursor para leerla bien."
+  "config.thresholdDays": "Días sin cambios para alcanzar cada nivel de polvo. En un proyecto joven prueba `[1, 7, 30, 60]`.",
+  "config.icons": "Muestra un icono con el nivel de polvo junto a cada bloque de código antiguo.",
+  "config.fade": "También atenúa las líneas antiguas. Pueden parecer código sin usar.",
+  "config.flashlight": "Muestra a todo color la línea del cursor. Solo se aplica con `#gitDusted.fade#` activado."
 }

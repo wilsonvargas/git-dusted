@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { ageInDays, blame, dustLevel, LineInfo } from './blame';
+import { ageInDays, blame, blockMarks, dustLevel, LineInfo } from './blame';
 
 const OPACITIES = ['0.8', '0.65', '0.5', '0.38'];
 const DEFAULT_THRESHOLDS = [180, 365, 730, 1095];
@@ -11,14 +11,24 @@ interface Measurement {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
-  const dust = OPACITIES.map((opacity) => vscode.window.createTextEditorDecorationType({ opacity }));
-  const web = (theme: string) => ({
-    after: {
-      contentIconPath: vscode.Uri.joinPath(context.extensionUri, 'media', `telarana-${theme}.svg`),
-      margin: '0 0 0 1.5em',
-    },
+  const gutter = (name: string) => {
+    const icon = (theme: string) => ({
+      gutterIconPath: vscode.Uri.joinPath(context.extensionUri, 'media', `${name}-${theme}.svg`),
+      gutterIconSize: 'contain',
+    });
+    return vscode.window.createTextEditorDecorationType({ dark: icon('oscuro'), light: icon('claro') });
+  };
+  const fades = OPACITIES.map((opacity) => vscode.window.createTextEditorDecorationType({ opacity }));
+  const icons = OPACITIES.map((_, i) => gutter(`nivel-${i + 1}`));
+  // Es un borde y no un icono: VS Code no deja poner breakpoints con clic donde hay un icono en el margen.
+  const blockLine = vscode.window.createTextEditorDecorationType({
+    isWholeLine: true,
+    borderStyle: 'solid',
+    borderWidth: '0 0 0 2px',
+    borderColor: new vscode.ThemeColor('editorLineNumber.foreground'),
   });
-  const cobweb = vscode.window.createTextEditorDecorationType({ dark: web('oscuro'), light: web('claro') });
+  const details = vscode.window.createTextEditorDecorationType({});
+  const decorations = [...fades, ...icons, blockLine, details];
   const status = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right, 90);
   status.command = 'gitDusted.goToOldest';
 
@@ -35,7 +45,7 @@ export function activate(context: vscode.ExtensionContext): void {
   };
 
   function clear(editor: vscode.TextEditor): void {
-    for (const type of [...dust, cobweb]) {
+    for (const type of decorations) {
       editor.setDecorations(type, []);
     }
   }
@@ -63,31 +73,35 @@ export function activate(context: vscode.ExtensionContext): void {
       }
     }
 
-    const ranges: vscode.DecorationOptions[][] = dust.map(() => []);
-    const webs: vscode.Range[] = [];
-    let inOldBlock = false;
+    const faded: vscode.Range[][] = fades.map(() => []);
+    const hovers: vscode.DecorationOptions[] = [];
+    const levels: (number | undefined)[] = [];
     const count = Math.min(document.lineCount, measurement.lines.length);
     for (let i = 0; i < count; i++) {
       const info = measurement.lines[i];
       const textLine = document.lineAt(i);
       if (!info || textLine.isEmptyOrWhitespace) {
+        levels.push(undefined);
         continue;
       }
       const days = ageInDays(info, now);
       const level = dustLevel(days, limits);
-      const isOldest = level === limits.length;
-      // Una sola telaraña al inicio de cada bloque; las líneas vacías no lo cortan.
-      if (isOldest && !inOldBlock) {
-        webs.push(new vscode.Range(textLine.range.end, textLine.range.end));
-      }
-      inOldBlock = isOldest;
-      if (level > 0 && !lit.has(i)) {
-        ranges[level - 1].push({ range: textLine.range, hoverMessage: describe(info, days) });
+      levels.push(level);
+      if (level > 0) {
+        hovers.push({ range: textLine.range, hoverMessage: describe(info, days) });
+        if (!lit.has(i)) {
+          faded[level - 1].push(textLine.range);
+        }
       }
     }
 
-    dust.forEach((type, i) => editor.setDecorations(type, ranges[i]));
-    editor.setDecorations(cobweb, config().get('cobwebs') ? webs : []);
+    const { starts, rest } = config().get('icons') ? blockMarks(levels) : { starts: [], rest: [] };
+    const lineStart = (line: number) => new vscode.Range(line, 0, line, 0);
+    const fade = config().get('fade');
+    fades.forEach((type, i) => editor.setDecorations(type, fade ? faded[i] : []));
+    icons.forEach((type, i) => editor.setDecorations(type, starts.filter((s) => s.level === i + 1).map((s) => lineStart(s.line))));
+    editor.setDecorations(blockLine, rest.map(lineStart));
+    editor.setDecorations(details, hovers);
   }
 
   function updateStatus(): void {
@@ -166,8 +180,7 @@ export function activate(context: vscode.ExtensionContext): void {
   }
 
   context.subscriptions.push(
-    ...dust,
-    cobweb,
+    ...decorations,
     status,
     { dispose: () => {
       timers.forEach((t) => clearTimeout(t));
@@ -175,7 +188,12 @@ export function activate(context: vscode.ExtensionContext): void {
     } },
     vscode.window.onDidChangeVisibleTextEditors(measureVisible),
     vscode.window.onDidChangeActiveTextEditor(updateStatus),
-    vscode.window.onDidChangeTextEditorSelection((e) => render(e.textEditor)),
+    vscode.window.onDidChangeTextEditorSelection((e) => {
+      // El cursor solo cambia algo cuando la linterna quita la opacidad.
+      if (config().get('fade') && config().get('flashlight')) {
+        render(e.textEditor);
+      }
+    }),
     vscode.workspace.onDidCloseTextDocument(forget),
     vscode.workspace.onDidChangeTextDocument(({ document, contentChanges }) => {
       if (!contentChanges.length || !vscode.window.visibleTextEditors.some((e) => e.document === document)) {

@@ -59,6 +59,39 @@ export function dustLevel(days: number, thresholds: readonly number[]): number {
   return thresholds.filter((t) => days >= t).length;
 }
 
+export interface BlockMarks {
+  /** Primera línea de cada bloque y su nivel. */
+  starts: { line: number; level: number }[];
+  /** Resto de líneas de los bloques. */
+  rest: number[];
+}
+
+/**
+ * Agrupa líneas seguidas del mismo nivel. `undefined` es una línea vacía:
+ * no corta el bloque, y solo forma parte de él si el bloque continúa después.
+ */
+export function blockMarks(levels: readonly (number | undefined)[]): BlockMarks {
+  const marks: BlockMarks = { starts: [], rest: [] };
+  let previous = 0;
+  let blanks: number[] = [];
+  levels.forEach((level, line) => {
+    if (level === undefined) {
+      blanks.push(line);
+      return;
+    }
+    if (level > 0) {
+      if (level === previous) {
+        marks.rest.push(...blanks, line);
+      } else {
+        marks.starts.push({ line, level });
+      }
+    }
+    previous = level;
+    blanks = [];
+  });
+  return marks;
+}
+
 /**
  * Ejecuta git blame. Con `contents` analiza ese texto (cambios sin guardar)
  * en lugar del archivo en disco. Ignora los cambios de solo espacios.

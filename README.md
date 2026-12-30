@@ -2,12 +2,12 @@
 
 [Español](README.es.md)
 
-Lines nobody has touched in a while look faded. The oldest ones grow cobwebs.
+Code nobody has changed in a while gets an icon in the margin: first dust, then cobwebs. The code itself stays in full color.
 
-![C# file with old lines faded and covered in cobwebs, and recent lines in full color](media/screenshot.png)
+![C# file with dust and cobweb icons in the margin next to old code](media/screenshot.png)
 
 - Editing a line cleans it.
-- The line under the cursor is shown without dust, as if lit by a flashlight.
+- A thin line beside the code shows where each block of old code ends.
 - Hover over a dusty line to see its age, author and commit.
 - The status bar shows the percentage of dust. Click it to go to the oldest line.
 
@@ -15,14 +15,22 @@ Age comes from `git blame`, ignoring whitespace-only changes. Files outside git 
 
 ## Levels
 
-| Level | Days without changes |
-| --- | --- |
-| 1 | 180 |
-| 2 | 365 |
-| 3 | 730 |
-| 4, with cobwebs | 1095 |
+| Level | Icon | Days without changes |
+| --- | --- | --- |
+| 1 | Specks of dust | 180 |
+| 2 | Pile of dust | 365 |
+| 3 | Corner cobweb | 730 |
+| 4 | Full web with a spider | 1095 |
+
+Old does not mean unused: git knows when a line changed, not whether it runs.
 
 Change them with `gitDusted.thresholdDays`. For a young project, try `[1, 7, 30, 60]`.
+
+## Display
+
+- `gitDusted.icons`: icons in the margin. On by default. They need `editor.glyphMargin`, which VS Code turns on by default. On a line with an icon, set breakpoints with F9: VS Code ignores clicks there.
+- `gitDusted.fade`: also fades old lines. Off by default, because VS Code fades unused code too.
+- `gitDusted.flashlight`: with fading on, shows the line under the cursor in full color.
 
 The interface is in English, or in Spanish when VS Code is in Spanish.
 

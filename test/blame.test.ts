@@ -4,7 +4,7 @@ import * as fs from 'node:fs';
 import * as os from 'node:os';
 import * as path from 'node:path';
 import { after, before, test } from 'node:test';
-import { ageInDays, blame, dustLevel } from '../src/blame';
+import { ageInDays, blame, blockMarks, dustLevel } from '../src/blame';
 
 const NOW = Date.parse('2026-12-29T12:00:00Z');
 const LIMITS = [180, 365, 730, 1095];
@@ -44,6 +44,14 @@ test('las líneas editadas sin guardar quedan limpias', async () => {
 
 test('los umbrales son inclusivos', () => {
   assert.deepEqual([0, 179, 180, 730, 9999].map((d) => dustLevel(d, LIMITS)), [0, 0, 1, 3, 4]);
+});
+
+test('agrupa en bloques las líneas seguidas del mismo nivel', () => {
+  const _ = undefined;
+  assert.deepEqual(blockMarks([_, 4, 4, _, 4, _, 1, 0, _, 1, _]), {
+    starts: [{ line: 1, level: 4 }, { line: 6, level: 1 }, { line: 9, level: 1 }],
+    rest: [2, 3, 4],
+  });
 });
 
 test('falla si el archivo no está en git', async () => {

@@ -5,7 +5,8 @@
   "command.refresh": "Measure Dust Again",
   "command.goToOldest": "Go to Oldest Line",
   "config.enabled": "Show dust in the editor.",
-  "config.thresholdDays": "Days without changes needed to reach each dust level. The fourth level gets cobwebs. For a young project, try `[1, 7, 30, 60]`.",
-  "config.cobwebs": "Draw cobwebs on the oldest code.",
-  "config.flashlight": "Clear the dust from the line under the cursor so you can read it."
+  "config.thresholdDays": "Days without changes needed to reach each dust level. For a young project, try `[1, 7, 30, 60]`.",
+  "config.icons": "Show an icon for the dust level next to each block of old code.",
+  "config.fade": "Also fade old lines. They can look like unused code.",
+  "config.flashlight": "Show the line under the cursor in full color. Only applies when `#gitDusted.fade#` is on."
 }

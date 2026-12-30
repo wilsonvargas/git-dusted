@@ -2,7 +2,7 @@
   "name": "git-dusted",
   "displayName": "Git Dusted",
   "description": "%description%",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "icon": "media/icon.png",
   "publisher": "wilsonvargas",
   "license": "MIT",
@@ -81,15 +81,20 @@
           ],
           "markdownDescription": "%config.thresholdDays%"
         },
-        "gitDusted.cobwebs": {
+        "gitDusted.icons": {
           "type": "boolean",
           "default": true,
-          "description": "%config.cobwebs%"
+          "description": "%config.icons%"
+        },
+        "gitDusted.fade": {
+          "type": "boolean",
+          "default": false,
+          "description": "%config.fade%"
         },
         "gitDusted.flashlight": {
           "type": "boolean",
           "default": true,
-          "description": "%config.flashlight%"
+          "markdownDescription": "%config.flashlight%"
         }
       }
     }
