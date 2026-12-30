@@ -5,5 +5,9 @@ out/test/**
 **/*.map
 tsconfig.json
 .gitignore
+.gitattributes
+.github/**
+CONTRIBUTING.md
+SECURITY.md
 media/icon.svg
 media/screenshot.png

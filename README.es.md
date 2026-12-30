@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+[![CI](https://github.com/wilsonvargas/git-dusted/actions/workflows/ci.yml/badge.svg)](https://github.com/wilsonvargas/git-dusted/actions/workflows/ci.yml)
+
 El código que nadie cambia hace tiempo tiene un icono en el margen: primero polvo, después telarañas. El código se sigue viendo a todo color.
 
 ![Archivo de C# con iconos de polvo y telarañas en el margen, junto al código antiguo](media/screenshot.png)
@@ -37,5 +39,7 @@ Se cambian con `gitDusted.thresholdDays`. En un proyecto joven prueba `[1, 7, 30
 1. `npm install`
 2. Abre esta carpeta en VS Code y pulsa F5.
 3. En la ventana nueva, abre un proyecto con historia en git.
+
+Para colaborar, consulta [CONTRIBUTING.md](CONTRIBUTING.md) (en inglés).
 
 `npm test` ejecuta las pruebas y `npm run package` genera el `.vsix`.

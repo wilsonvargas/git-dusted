@@ -104,7 +104,7 @@
     "watch": "tsc -w -p .",
     "test": "npm run compile && node --test \"out/test/*.test.js\"",
     "vscode:prepublish": "npm run compile",
-    "package": "npx @vscode/vsce package"
+    "package": "npx --yes @vscode/vsce@4.1.1 package"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
